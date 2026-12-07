@@ -9,6 +9,16 @@
 
 </div>
 
+## Problem statement
+
+Retail investors in India often want one quick number (today's price and a few key details for an NSE stock)
+without opening a full trading app.
+
+## Solution
+
+A small Flask website: pick a stock from the list and the server fetches its live price and key details from
+Yahoo Finance through yfinance.
+
 ## ✨ Highlights
 
 - Pick an NSE stock and see its price and key details
@@ -23,6 +33,31 @@ pip install flask yfinance
 python app.py        # http://localhost:5000
 ```
 
+## Architecture
+
+```
+index.html (stock picker) -> Flask route -> yfinance (TICKER.NS) -> stock.html (price + details)
+```
+
+## Tech stack
+
+Python, Flask, yfinance, HTML (Jinja templates).
+
+## Setup
+
+```bash
+pip install -r requirements.txt
+python app.py        # http://localhost:5000
+```
+
+## Limitations and future work
+
+- yfinance data can be delayed and is not an official NSE feed.
+- Add charts, search by any symbol and caching.
+
+
 ---
 
 <div align="center"><sub>Built by <a href="https://github.com/Mokshitsharma">Mokshit Sharma</a> · <a href="https://mokshitsharma27.vercel.app/">Portfolio</a> · <a href="https://www.linkedin.com/in/mokshit-sharma-75b5ab305">LinkedIn</a></sub></div>
+
+<!-- 8-layer -->
